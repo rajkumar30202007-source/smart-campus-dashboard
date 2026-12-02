@@ -228,3 +228,37 @@ input:focus-visible {
 @media (min-width: 64em) {
   .dashboard { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ===== 3. Modern CSS: :has() and container queries ===== */
+
+/* :has() — style a card from its CONTENT: an urgent badge makes the card red-topped */
+.card:has(.badge--urgent) {
+  border-top-color: var(--danger-color);
+  background: linear-gradient(var(--tint-color), var(--card-bg) 6rem);
+}
+
+/* :has() — a closed service gets a visible left marker on its card */
+.card:has(.badge--closed) { border-left: 4px solid var(--danger-color); }
+
+/* :has() — style a card from its STATE: joining a club highlights the card and the row */
+.card:has(input:checked) {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px var(--primary-color), var(--shadow-sm);
+}
+.club:has(input:checked) { border-radius: 8px; background: var(--tint-color); padding-inline: 0.5rem; margin-inline: -0.5rem; }
+.club:has(input:checked) label { font-weight: 700; }
+
+/* :has() — keyboard focus anywhere inside a card is visible on the whole card */
+.card:has(:focus-visible) { border-color: var(--focus-color); }
+
+/* Container queries — each card adapts to its OWN width, not the viewport */
+.card-wrap { container-type: inline-size; container-name: card; }
+
+@container card (min-width: 30rem) {
+  .card { padding: var(--space-4); }
+  .card-title { font-size: 1.6rem; }
+  .card-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3); }
+}
+@container card (min-width: 44rem) {
+  .card-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
