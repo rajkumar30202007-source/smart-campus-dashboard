@@ -321,3 +321,6 @@ body,
   .card:hover { transform: none; }
   .theme-toggle:active { transform: none; }
 }
+
+/* Announcements read as sentences: keep the badge inline with its text */
+#announcements .card-list li { display: block; }
