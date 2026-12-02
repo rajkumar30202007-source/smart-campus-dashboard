@@ -262,3 +262,62 @@ input:focus-visible {
 @container card (min-width: 44rem) {
   .card-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ===== 4. Motion: transitions, hover, entrance animation, reduced motion ===== */
+
+/* Theme change: animate only colour properties (cheap), never 'all' */
+body,
+.site-header,
+.site-footer,
+.card,
+.hero,
+.theme-toggle,
+.brand-mark,
+.club {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Entrance: fade + rise using ONLY opacity and transform (compositor-friendly).
+   Staggered with the --i custom property set on each card. */
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-wrap {
+  animation: card-rise 0.5s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Hover effects only where hover exists */
+@media (hover: hover) {
+  .card {
+    transition:
+      transform 0.2s var(--ease),
+      box-shadow 0.2s var(--ease),
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .theme-toggle:hover { background: var(--tint-color); }
+  .card-link:hover { text-decoration-thickness: 3px; }
+  /* :has() again: gently de-emphasise the other cards while one is hovered */
+  .dashboard:has(.card:hover) .card:not(:hover) { opacity: 0.9; }
+}
+.theme-toggle:active { transform: scale(0.97); }
+
+/* Reduced motion: no entrance animation, no movement, instant theme change */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card-wrap { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .card:hover { transform: none; }
+  .theme-toggle:active { transform: none; }
+}
