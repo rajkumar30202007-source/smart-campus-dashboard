@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Smart Campus Dashboard: announcements, events, clubs and services with light and dark themes.">
+  <meta name="color-scheme" content="light dark">
+  <title>Smart Campus Dashboard | Northfield University</title>
+  <script>
+    /* Apply the saved/system theme before first paint to avoid a flash. */
+    (function () {
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">Northfield University</span>
+    </a>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span>
+      <span class="theme-label">Dark mode</span>
+    </button>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#clubs">Clubs</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home" aria-labelledby="page-title">
+      <p class="eyebrow">Wednesday, 2 December 2026</p>
+      <h1 id="page-title">Smart Campus Dashboard</h1>
+      <p class="hero-text">Announcements, events, clubs and services, all in one place.</p>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">Today on campus</h2>
+
+      <ul class="dashboard">
+        <li class="card-wrap card-wrap--featured" style="--i:0">
+          <article class="card" id="announcements" aria-labelledby="announcements-title">
+            <h3 class="card-title" id="announcements-title">Announcements</h3>
+            <ul class="card-list">
+              <li><span class="badge badge--urgent">Urgent</span> Revised end-semester exam timetable is now published.</li>
+              <li>Library stays open until midnight during exam week.</li>
+              <li>Fee payment deadline extended to 10 December.</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="card-wrap" style="--i:1">
+          <article class="card" id="events" aria-labelledby="events-title">
+            <h3 class="card-title" id="events-title">Campus Events</h3>
+            <ul class="card-list">
+              <li><time datetime="2026-12-05">5 Dec</time> Tech Talk: AI in Education</li>
+              <li><time datetime="2026-12-09">9 Dec</time> Cultural Fest</li>
+              <li><time datetime="2026-12-12">12 Dec</time> Career Fair</li>
+            </ul>
+            <a class="card-link" href="#events">View all events<span class="visually-hidden"> on campus</span></a>
+          </article>
+        </li>
+
+        <li class="card-wrap" style="--i:2">
+          <article class="card" id="clubs" aria-labelledby="clubs-title">
+            <h3 class="card-title" id="clubs-title">Student Clubs</h3>
+            <ul class="card-list club-list">
+              <li class="club"><label><input type="checkbox" name="club" value="coding"> Join Coding Club</label></li>
+              <li class="club"><label><input type="checkbox" name="club" value="photography"> Join Photography Club</label></li>
+              <li class="club"><label><input type="checkbox" name="club" value="robotics"> Join Robotics Club</label></li>
+            </ul>
+            <p class="card-note" id="club-status" role="status" aria-live="polite">No clubs joined yet.</p>
+          </article>
+        </li>
+
+        <li class="card-wrap" style="--i:3">
+          <article class="card" id="services" aria-labelledby="services-title">
+            <h3 class="card-title" id="services-title">Campus Services</h3>
+            <ul class="card-list">
+              <li>Library <span class="badge badge--open">Open</span></li>
+              <li>Bus service <span class="badge badge--open">Running</span></li>
+              <li>IT help desk <span class="badge badge--closed">Closed</span></li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="card-wrap" style="--i:4">
+          <article class="card" aria-labelledby="deadlines-title">
+            <h3 class="card-title" id="deadlines-title">Upcoming Deadlines</h3>
+            <ul class="card-list">
+              <li><time datetime="2026-12-06">6 Dec</time> Assignment 3</li>
+              <li><time datetime="2026-12-08">8 Dec</time> Lab report</li>
+              <li><time datetime="2026-12-14">14 Dec</time> Project demo</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="card-wrap" style="--i:5">
+          <article class="card" aria-labelledby="study-title">
+            <h3 class="card-title" id="study-title">Study Spaces</h3>
+            <ul class="card-list">
+              <li>Library, floor 2 <span class="badge badge--open">12 free</span></li>
+              <li>Reading hall <span class="badge badge--closed">Full</span></li>
+              <li>Computer lab 4 <span class="badge badge--open">6 free</span></li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="card-wrap" style="--i:6">
+          <article class="card" aria-labelledby="dining-title">
+            <h3 class="card-title" id="dining-title">Campus Dining</h3>
+            <ul class="card-list">
+              <li>Breakfast <span class="muted">8:00 &ndash; 10:00</span></li>
+              <li>Lunch <span class="muted">12:30 &ndash; 14:30</span></li>
+              <li>Dinner <span class="muted">19:00 &ndash; 21:00</span></li>
+            </ul>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Northfield University &middot; Smart Campus &middot; Demo project</p>
+    <a href="#main-content">Back to top</a>
+  </footer>
+</body>
+</html>
